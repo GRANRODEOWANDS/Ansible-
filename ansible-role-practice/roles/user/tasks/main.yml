@@ -1,0 +1,5 @@
+---
+- name: appuser 作成
+  user:
+    name: appuser
+    state: present

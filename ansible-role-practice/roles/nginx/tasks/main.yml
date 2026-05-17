@@ -1,0 +1,15 @@
+---
+- name: nginx設定ファイル配置
+  template:
+    src: nginx.conf.j2
+    dest: /tmp/nginx.conf
+  notify:
+    - restart nginx
+
+- name: ファイル確認
+  command: cat /tmp/nginx.conf
+  register: result
+
+- name: 結果表示
+  debug:
+    var: result.stdout_lines
